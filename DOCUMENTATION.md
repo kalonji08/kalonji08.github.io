@@ -31,8 +31,11 @@ If that fails, install it from <https://quarto.org/docs/get-started/> or with
 _quarto.yml              Site config: which pages publish, navbar, footer
 custom.scss              All styling (colours, fonts, layout)
 _includes/
-  head.html              Fonts and icon libraries
+  head.html              Self-hosted fonts + Person/WebSite structured data
   banner.html            Banner image + the profile card shown on every page
+_scripts/
+  postprocess.py         Runs after every render; see section 12
+fonts/                   Open Sans, served from this site rather than Google
 
 index.qmd                Home / About me          [live]
 publications.qmd         Generated from references.bib   [live]
@@ -389,3 +392,109 @@ runs the same command, so anything that fails locally fails there too.
 
 **Everything looks unstyled.** `custom.scss` probably has a syntax error — an
 unclosed brace or a missing semicolon. Quarto reports SCSS errors when rendering.
+
+---
+
+## 12. Performance and search visibility
+
+The site is built to load light and to be legible to search engines and AI
+assistants. A few deliberate choices are worth knowing about, because they are
+easy to undo by accident.
+
+### Nothing is loaded from another company's server
+
+No Google Fonts, no icon CDN. Everything a visitor downloads comes from
+`kalonjilabs.com`. That is faster (no extra DNS lookups, no third-party
+round-trips), it keeps working if a CDN goes down, and no third party gets a log
+entry for each of your readers.
+
+- **Fonts** live in `fonts/` and are declared with `@font-face` in
+  `_includes/head.html`. Open Sans is a variable font, so one file covers every
+  weight from 300 to 800.
+- **Icons** are inline SVG in `_includes/banner.html`. Loading an entire icon
+  font to show four icons is the single most common way an otherwise light page
+  becomes heavy.
+
+If you add an icon, paste the SVG inline rather than reaching for Font Awesome.
+
+### Images
+
+Each photo exists twice: a `.webp` and a `.jpg`, wired up with `<picture>` so
+modern browsers take the smaller WebP and anything older falls back to JPEG.
+
+To replace an image, make both versions:
+
+```python
+from PIL import Image
+im = Image.open("source.jpg").convert("RGB")
+im.save("images/banner.webp", "WEBP", quality=78, method=6)
+im.save("images/banner.jpg",  "JPEG", quality=82, optimize=True, progressive=True)
+```
+
+Always set `width` and `height` on the `<img>`. They stop the page from jumping
+around while the image loads. One caution learned the hard way: a `height`
+attribute overrides a CSS `aspect-ratio`, so the CSS also sets `height: auto`.
+
+### The post-render script
+
+`_scripts/postprocess.py` runs automatically after `quarto render`, wired up by
+`post-render:` in `_quarto.yml`. It is standard-library Python, so there is
+nothing to install. It does three things:
+
+1. **Removes assets Quarto ships but this site never uses** — Bootstrap Icons,
+   Tippy and Popper, about 318 KB. Each removal is guarded: the script searches
+   the rendered HTML for the thing that would need it, and if it finds it, the
+   file stays. So if you start using a `bi-` icon or add a footnote, the right
+   file comes back on its own.
+2. **Sets the homepage `<title>`** to lead with your name. Quarto would
+   otherwise produce "About me – Dr. Kalonji A. Tshisekedi", which buries the
+   thing people actually search for.
+3. **Adds BlogPosting structured data** to every post.
+
+To turn it off, comment out the `post-render:` lines in `_quarto.yml`. The site
+still builds and looks identical; it is just heavier and less legible to search
+engines.
+
+### Structured data
+
+Three kinds of schema.org JSON-LD are published:
+
+| Where | What | Source |
+|---|---|---|
+| Every page | `Person` and `WebSite` | `_includes/head.html` |
+| Publications | `ItemList` of `ScholarlyArticle` and `Thesis` | generated from `publications.yml` |
+| Each blog post | `BlogPosting` | added by the post-render script |
+
+The `Person` block is what ties your name to your ORCID, Google Scholar and
+LinkedIn profiles via `sameAs`, and lists your research areas under
+`knowsAbout`. **If your affiliation, research focus or profile links change,
+edit that block.** It is the part search engines read to work out who you are.
+
+The publications schema is generated from the same YAML the page is built from,
+so it cannot drift out of step with what visitors see.
+
+Check your work with Google's
+[Rich Results Test](https://search.google.com/test/rich-results) after
+publishing.
+
+### Other things already set up
+
+- `robots.txt` and a sitemap, with the sitemap pointed at correctly.
+- Canonical URLs on every page, so duplicate addresses do not compete.
+- Open Graph and Twitter Card tags, so links shared in a chat or on social media
+  show the right title, description and photo.
+- `llms.txt` at the site root. An emerging convention: a plain-text summary of
+  who you are and what you have published, for AI assistants that look for it.
+  **Keep it in step with your publications** — nothing updates it automatically.
+
+### Checking the weight
+
+```bash
+quarto render
+du -sh _site
+```
+
+A fresh first visit to the homepage transfers roughly 295 KB, of which about
+140 KB is the two photos. If that number climbs sharply, something new is being
+loaded from somewhere — check the `<head>` for a stylesheet you did not add
+deliberately.

@@ -13,8 +13,18 @@ project:
     # matching entry to the navbar below. See DOCUMENTATION.md section 5.
     # - research.qmd
     # - cv.qmd
+  post-render:
+    - python3 _scripts/postprocess.py
+
   resources:
     - CNAME
+    - robots.txt
+    - llms.txt
+    # Copied wholesale: Quarto only discovers files it sees referenced in
+    # Markdown, so it misses the .webp in <source srcset> and the italic font
+    # that is only named inside a CSS @font-face rule.
+    - images/
+    - fonts/
     # - cv.pdf   # uncomment when you add a CV and unhide cv.qmd
 
 website:
@@ -22,6 +32,7 @@ website:
   site-url: "https://kalonjilabs.com"
   description: "Genomicist and data scientist working across genomics, health, and data."
   favicon: images/favicon.svg
+  image: images/profile.jpg
   open-graph: true
   twitter-card: true
   search: false
@@ -48,6 +59,11 @@ format:
       - custom.scss
     toc: false
     wrap: none
+    canonical-url: true
+    citations-hover: false
+    footnotes-hover: false
+    code-tools: false
+    link-external-newwindow: true
     page-layout: custom
     anchor-sections: false
     include-in-header: _includes/head.html

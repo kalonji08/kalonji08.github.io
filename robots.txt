@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kalonjilabs.com/sitemap-index.xml
+Sitemap: https://kalonjilabs.com/sitemap.xml

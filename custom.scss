@@ -99,6 +99,8 @@ body {
   line-height: 0;
   margin: 0;
 
+  picture { display: block; }
+
   img {
     width: 100%;
     height: #{$banner-h};
@@ -114,9 +116,13 @@ body {
   position: relative;
   z-index: 2;
 
+  picture { display: block; }
+
   .profile-photo {
     width: 100%;
     max-width: 216px;
+    // height:auto is needed so aspect-ratio wins over the img height attribute
+    height: auto;
     aspect-ratio: 1 / 1.08;
     object-fit: cover;
     border: 7px solid $paper;
@@ -166,12 +172,11 @@ body {
       &:hover span { color: $accent-dark; }
     }
 
-    i {
-      width: 1.15rem;
-      text-align: center;
-      font-size: 1.02rem;
+    .pl-icon {
+      width: 1.02rem;
+      height: 1.02rem;
       flex: none;
-      opacity: 0.85;
+      opacity: 0.9;
     }
   }
 }
