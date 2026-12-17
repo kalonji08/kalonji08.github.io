@@ -312,6 +312,71 @@ body {
   border: 1px solid $rule;
 }
 
+// ── Publications ────────────────────────────────────────────────────────
+.pub-list { margin-top: 1.9rem; }
+
+.pub {
+  padding-bottom: 1.45rem;
+  margin-bottom: 1.45rem;
+  border-bottom: 1px solid $rule;
+
+  &:last-child { border-bottom: none; }
+
+  .pub-title {
+    font-size: 1.16rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.26;
+    margin: 0 0 0.45rem;
+
+    a {
+      color: $accent;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  .pub-authors {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    margin: 0 0 0.25rem;
+
+    strong { font-weight: 700; }
+  }
+
+  .pub-venue {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin: 0;
+    color: rgba($ink, 0.56);
+  }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+  }
+
+  .pub-btn {
+    display: inline-block;
+    border: 1px solid #cfcfcf;
+    border-radius: 3px;
+    background: $paper;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    padding: 0.26rem 0.72rem;
+    font-size: 0.86rem;
+    color: $ink;
+    text-decoration: none;
+
+    &:hover {
+      background: #f4f4f4;
+      border-color: $accent;
+      color: $accent;
+    }
+  }
+}
+
 // ── Blog listing ────────────────────────────────────────────────────────
 .quarto-listing { margin-top: 1.8rem; }
 

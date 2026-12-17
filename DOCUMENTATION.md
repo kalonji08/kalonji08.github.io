@@ -41,8 +41,9 @@ contact.qmd              Contact form             [live]
 research.qmd             Research projects        [HIDDEN]
 cv.qmd                   Embedded CV PDF          [HIDDEN]
 
-references.bib           Your publications in BibTeX format
-apa.csl                  Citation style for the publications list
+publications.yml         Your publications, one block each
+_templates/
+  publication.ejs        How a publication entry is laid out
 posts/<slug>/index.qmd   One folder per blog post
 images/                  Banner, profile photo, post images
 
@@ -234,55 +235,55 @@ navbar. Remember to check for links to it from other pages.
 
 ## 6. Adding publications
 
-Publications are generated from `references.bib`. Export BibTeX from Google
-Scholar, Zotero, or your reference manager and paste the entries in:
+Publications live in **`publications.yml`**, one block per entry. The page reads
+that file, sorts newest first, and renders each entry with its title, authors,
+venue, and buttons. You never edit `publications.qmd`.
 
-```bibtex
-@article{tshisekedi2026frailty,
-  author  = {Tshisekedi, Kalonji A. and Others, A. N.},
-  title   = {Title of the paper},
-  journal = {Journal Name},
-  year    = {2026},
-  volume  = {12},
-  pages   = {101--115},
-  doi     = {10.1234/example}
-}
+To add a paper, append a block:
+
+```yaml
+- title: "Full title of the paper"
+  authors: "Smith, J., **Tshisekedi, K. A.**, & Jones, A."
+  venue: "Journal Name, vol. 12, no. 3, e12345"
+  year: 2026
+  doi: "10.1234/example"
 ```
 
-Everything in the file is listed automatically — you do not edit
-`publications.qmd`. Remove the placeholder entry once you add real ones.
+### The fields
 
-Entries are listed **newest first**.
+| Field | Required | What it does |
+|---|---|---|
+| `title` | yes | Shown bold; becomes a link if `doi` is set |
+| `authors` | yes | Full author list, written out as you want it to read |
+| `venue` | yes | Journal and volume, or the institution for a thesis |
+| `year` | yes | Sorts the list and is appended to the venue line |
+| `doi` | no | Just the DOI, not a URL. Adds a **DOI** button |
+| `pdf` | no | A URL, or `/files/paper.pdf`. Adds a **PDF** button |
+| `data` | no | Zenodo, OSF, NCBI, figshare… Adds a **Data** button |
 
-### Capitalisation (important)
+Leave an optional field out and its button simply does not appear. The theses in
+the list have no `doi`, which is why they show no buttons.
 
-APA style sentence-cases titles, which lowercases proper nouns. `South Africa`
-would come out as `south africa`. Wrap anything that must keep its capitals in
-braces:
+### Formatting inside the fields
 
-```bibtex
-title={... platinum mine tailings in {South Africa}}
+These fields take **Markdown, not HTML**:
+
+- `**Tshisekedi, K. A.**` bolds your name in the author list. Do this in every
+  entry — it is what makes your own name findable at a glance.
+- `*Naganishia randhawae*` italicises species names.
+- Writing `<i>…</i>` or `<b>…</b>` will show up as literal text on the page.
+
+### Hosting a PDF yourself
+
+Put the file in a `files/` folder at the project root, add `files` to the
+`resources:` list in `_quarto.yml`, then point at it:
+
+```yaml
+  pdf: "/files/my-paper.pdf"
 ```
 
-For species names, wrap them so they keep the capital *and* come out italic:
-
-```bibtex
-title={... assemblies of {\emph{Fusarium marasasianum}}, ...}
-```
-
-### Changing the citation style
-
-The style lives in `apa.csl` in the project root. It is a local copy, deliberately
-— referencing a style over the internet would make every build depend on that
-server being up, including builds in GitHub Actions.
-
-To use a different style, download one from <https://www.zotero.org/styles>, save
-it in the project root, and point the `csl:` line in `publications.qmd` at it.
-
-The local copy has two edits from stock APA: the bibliography sorts newest first
-rather than alphabetically, and line spacing is single rather than double.
-
----
+Check with the publisher that you are allowed to post the version you are
+posting. Accepted manuscripts are usually fine; publisher PDFs often are not.
 
 ## 7. Adding your CV
 

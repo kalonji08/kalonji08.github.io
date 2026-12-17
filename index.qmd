@@ -1,35 +1,18 @@
 ---
 title: "About me"
-description: "Genomicist and data scientist working across genomics, health, and data."
+description: "Molecular biologist and bioinformatician working on microbial and fungal genomics, and on healthy ageing in African populations."
 ---
 
-My training is in **genome assembly and meta-omics**. I have built reference genomes and
-metagenome-assembled genomes for complex microbial communities, and paired metagenomics with
-metaproteomics to follow how those communities change over time and what they are actually
-doing. That work has spanned agricultural seed systems, mine tailings, and freshwater
-environments, and much of it has been released as openly available genomic data.
+My training is in **molecular biology and bioinformatics**. I have done extensive work on
+**microbial and fungal genomics**: assembling and annotating reference genomes, reconstructing
+metagenome-assembled genomes from complex communities, and pairing metagenomics with
+metaproteomics to follow how those communities change over time and what they are doing.
 
-I completed my PhD at the University of the Witwatersrand, where I studied temporal change in
-the malting barley seed microbiome using meta-omics, and my earlier work covered comparative
-genomics of environmental yeasts and fungi.
-
-My current research turns the same methods toward **human population health in Africa**. I am
-interested in healthy ageing, and in how health deficits accumulate across the life course,
-using longitudinal data from African cohorts. This brings together **multi-omics integration**
-and **genome-wide association studies**, with the aim of understanding why ageing trajectories
-differ across populations that have been largely absent from the global evidence base.
-
-Across both strands the approach is the same. Analyses should be reproducible by someone other
-than me, data should be open wherever it can be, and African populations should be represented
-in the datasets that shape health decisions.
+My current interest is **human population health in Africa**. I work on healthy ageing and on
+how health deficits accumulate across the life course, using longitudinal data from African
+cohorts, and bringing together **multi-omics integration** and **genome-wide association
+studies**.
 
 A full list of my work is on the [publications](publications.qmd) page, and I write about
 tooling, bioinformatics, and academic life on the [blog](blog.qmd). For enquiries or potential
 collaborations, feel free to [send me a note](contact.qmd).
-
-::: {.highlight-box}
-<i class="fas fa-dna"></i>
-
-Currently working on longitudinal analyses of frailty and healthy ageing in large African
-cohorts, with a focus on keeping the underlying methods reproducible and openly documented.
-:::

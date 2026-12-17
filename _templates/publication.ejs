@@ -1,0 +1,10 @@
+<div class="pub-list">
+<% for (const item of items) { %>
+<div class="pub">
+<p class="pub-title"><% if (item.doi) { %><a href="https://doi.org/<%= item.doi %>" target="_blank" rel="noopener"><%= item.title %></a><% } else { %><%= item.title %><% } %></p>
+<p class="pub-authors"><%= item.authors %></p>
+<p class="pub-venue"><%= item.venue %><% if (item.year) { %>, <%= item.year %><% } %></p>
+<% if (item.doi || item.pdf || item.data) { %><div class="pub-links"><% if (item.doi) { %><a class="pub-btn" href="https://doi.org/<%= item.doi %>" target="_blank" rel="noopener">DOI</a><% } %><% if (item.pdf) { %><a class="pub-btn" href="<%= item.pdf %>" target="_blank" rel="noopener">PDF</a><% } %><% if (item.data) { %><a class="pub-btn" href="<%= item.data %>" target="_blank" rel="noopener">Data</a><% } %></div><% } %>
+</div>
+<% } %>
+</div>

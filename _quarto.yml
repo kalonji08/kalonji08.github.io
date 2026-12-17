@@ -47,6 +47,7 @@ format:
       - cosmo
       - custom.scss
     toc: false
+    wrap: none
     page-layout: custom
     anchor-sections: false
     include-in-header: _includes/head.html
