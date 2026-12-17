@@ -1,0 +1,15 @@
+---
+title: "CV"
+description: "Full curriculum vitae."
+---
+
+::: {.cv-actions}
+<a class="cv-btn" href="/cv.pdf" target="_blank"><i class="fas fa-up-right-from-square"></i> Open in new tab</a>
+<a class="cv-btn" href="/cv.pdf" download><i class="fas fa-download"></i> Download</a>
+:::
+
+::: {.cv-frame}
+<object data="/cv.pdf" type="application/pdf">
+  <p>Your browser cannot display embedded PDFs. <a href="/cv.pdf">Download the CV instead</a>.</p>
+</object>
+:::

@@ -1,0 +1,468 @@
+/*-- scss:defaults --*/
+
+// ── Design tokens, matched to the reference site ────────────────────────
+$accent:            #b12b32;   // links / headings accent
+$accent-dark:       #8e2228;
+$ink:               #212121;   // body text
+$paper:             #ffffff;   // page background
+$bar:               #f0f0f0;   // navbar + footer background
+$rule:              #e2e2e2;
+
+$font-family-sans-serif: "Open Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !default;
+$font-size-root:    17px;
+$line-height-base:  1.6;
+
+$body-bg:           $paper;
+$body-color:        $ink;
+$link-color:        $accent;
+$link-hover-color:  $accent-dark;
+
+$navbar-bg:         $bar;
+$navbar-fg:         $ink;
+$navbar-hl:         $ink;
+$footer-bg:         $bar;
+$footer-fg:         $ink;
+
+$headings-font-weight: 700;
+
+// Layout sizing
+$sidebar-w:         216px;
+$content-max:       680px;
+$banner-h:          310px;
+
+/*-- scss:rules --*/
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+// ── Navbar: 64px bar, name left, links right ────────────────────────────
+.navbar {
+  min-height: 64px;
+
+  .navbar-container { max-width: none; padding-inline: 1.5rem; }
+
+  border-bottom: 1px solid darken($bar, 6%);
+  padding-top: 0;
+  padding-bottom: 0;
+
+  .navbar-brand {
+    font-weight: 700;
+    font-size: 1.22rem;
+    color: $ink;
+    letter-spacing: -0.01em;
+  }
+
+  .navbar-nav .nav-link {
+    color: $ink;
+    font-size: 0.98rem;
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+    opacity: 0.85;
+
+    &:hover { opacity: 1; }
+
+    &.active {
+      font-weight: 700;
+      opacity: 1;
+    }
+  }
+}
+
+// ── Page scaffold ───────────────────────────────────────────────────────
+// One grid for the whole page: a full-bleed track for the banner, a narrow
+// track for the profile card, and a reading-width track for the content.
+#quarto-content.page-layout-custom {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(1.5rem, 1fr)
+    [main-start] #{$sidebar-w}
+    2.75rem
+    [content-start] minmax(0, #{$content-max})
+    [main-end] minmax(1.5rem, 1fr)
+    [full-end];
+  max-width: none;
+  padding: 0;
+  margin: 0;
+
+  // Default slot for page content.
+  > * {
+    grid-column: content-start / main-end;
+    min-width: 0;
+  }
+
+  > .site-banner  { grid-column: full-start / full-end; grid-row: 1; }
+  > .profile-card { grid-column: main-start; grid-row: 2 / span 999; }
+}
+
+.site-banner {
+  line-height: 0;
+  margin: 0;
+
+  picture { display: block; }
+
+  img {
+    width: 100%;
+    height: #{$banner-h};
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+  }
+}
+
+// ── Profile card ────────────────────────────────────────────────────────
+.profile-card {
+  margin-top: -84px;          // photo overlaps the banner, as in the reference
+  position: relative;
+  z-index: 2;
+
+  picture { display: block; }
+
+  .profile-photo {
+    width: 100%;
+    max-width: 216px;
+    // height:auto is needed so aspect-ratio wins over the img height attribute
+    height: auto;
+    aspect-ratio: 1 / 1.08;
+    object-fit: cover;
+    border: 7px solid $paper;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    display: block;
+  }
+
+  .profile-name {
+    border-bottom: none;
+    padding-bottom: 0;
+    font-size: 1.32rem;
+    font-weight: 700;
+    line-height: 1.22;
+    margin: 1.1rem 0 0.15rem;
+    color: $ink;
+  }
+
+  .profile-role {
+    font-size: 1rem;
+    margin: 0 0 1.15rem;
+    color: $ink;
+  }
+
+  .profile-affil {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin: 0 0 1.35rem;
+    color: $ink;
+  }
+
+  .profile-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li { margin-bottom: 0.46rem; }
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.62rem;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: $accent;
+
+      span { text-decoration: underline; }
+      &:hover span { color: $accent-dark; }
+    }
+
+    .pl-icon {
+      width: 1.02rem;
+      height: 1.02rem;
+      flex: none;
+      opacity: 0.9;
+    }
+  }
+}
+
+// ── Titles and content ──────────────────────────────────────────────────
+#title-block-header {
+  margin-top: 2.6rem;
+
+  .title {
+    font-size: 2.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.65rem;
+  }
+
+  .description {
+    font-size: 1rem;          // same as body text
+    line-height: $line-height-base;
+    color: $ink;
+    margin-bottom: 0;
+  }
+
+  .quarto-title-meta { display: none; }
+}
+
+#quarto-content {
+  p  { margin-bottom: 1.05rem; }
+  h2 { font-size: 1.6rem;  margin-top: 2.4rem; margin-bottom: 0.8rem; }
+  h3 { font-size: 1.22rem; margin-top: 1.8rem; margin-bottom: 0.6rem; }
+}
+
+// Callout-style highlight box (the award box on the reference site)
+.highlight-box {
+  background: #f4f4f4;
+  padding: 1.15rem 1.35rem;
+  margin: 2rem 0;
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  font-size: 0.98rem;
+
+  p:last-child { margin-bottom: 0; }
+}
+
+// ── Research / project rows ─────────────────────────────────────────────
+.project {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin: 2.1rem 0;
+
+  .project-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    display: block;
+  }
+
+  .project-body h3 {
+    margin-top: 0;
+    margin-bottom: 0.45rem;
+    font-size: 1.16rem;
+
+    a { text-decoration: underline; }
+  }
+
+  p:last-child { margin-bottom: 0; }
+}
+
+// ── Contact form ────────────────────────────────────────────────────────
+.contact-form {
+  max-width: 560px;
+  margin-top: 1.6rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.97rem;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid #c9c9c9;
+    border-radius: 3px;
+    font: inherit;
+    font-size: 0.97rem;
+    background: $paper;
+
+    &:focus {
+      outline: 2px solid rgba($accent, 0.35);
+      border-color: $accent;
+    }
+  }
+
+  textarea { resize: vertical; }
+
+  button {
+    background: $paper;
+    border: 1px solid #c9c9c9;
+    border-radius: 3px;
+    padding: 0.45rem 1.15rem;
+    font: inherit;
+    font-size: 0.97rem;
+    cursor: pointer;
+
+    &:hover { background: #f4f4f4; }
+  }
+}
+
+// ── CV page ─────────────────────────────────────────────────────────────
+.cv-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.6rem 0 0.9rem;
+
+  .cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #2f2f2f;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.5rem 0.95rem;
+    border-radius: 4px;
+    font-size: 0.93rem;
+
+    &:hover { background: #111; color: #fff; }
+  }
+}
+
+.cv-frame object {
+  width: 100%;
+  height: 820px;
+  border: 1px solid $rule;
+}
+
+// ── Publications ────────────────────────────────────────────────────────
+.pub-list { margin-top: 1.9rem; }
+
+.pub {
+  padding-bottom: 1.45rem;
+  margin-bottom: 1.45rem;
+  border-bottom: 1px solid $rule;
+
+  &:last-child { border-bottom: none; }
+
+  .pub-title {
+    font-size: 1.16rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.26;
+    margin: 0 0 0.45rem;
+
+    a {
+      color: $accent;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  .pub-authors {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    margin: 0 0 0.25rem;
+
+    strong { font-weight: 700; }
+  }
+
+  .pub-venue {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin: 0;
+    color: rgba($ink, 0.56);
+  }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+  }
+
+  .pub-btn {
+    display: inline-block;
+    border: 1px solid #cfcfcf;
+    border-radius: 3px;
+    background: $paper;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    padding: 0.26rem 0.72rem;
+    font-size: 0.86rem;
+    color: $ink;
+    text-decoration: none;
+
+    &:hover {
+      background: #f4f4f4;
+      border-color: $accent;
+      color: $accent;
+    }
+  }
+}
+
+// ── Blog listing ────────────────────────────────────────────────────────
+.quarto-listing { margin-top: 1.8rem; }
+
+.quarto-listing-default .quarto-post {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: start;
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid $rule;
+
+  .metadata { grid-column: 1; grid-row: 1; }
+  .body     { grid-column: 2; grid-row: 1; }
+  .thumbnail { display: none; }
+
+  .listing-date {
+    font-size: 0.9rem;
+    color: #6a6a6a;
+    padding-top: 0.2rem;
+  }
+
+  .listing-title {
+    font-size: 1.14rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+    line-height: 1.3;
+
+    a { color: $accent; text-decoration: underline; }
+  }
+
+  .listing-description {
+    font-size: 0.97rem;
+    margin-top: 0.4rem;
+    line-height: 1.5;
+  }
+
+  .listing-categories { gap: 0.35rem; }
+
+  .listing-category {
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 1px solid #d4d4d4;
+    border-radius: 3px;
+    padding: 0.1rem 0.42rem;
+    color: #555;
+    cursor: pointer;
+
+    &:hover { border-color: $accent; color: $accent; }
+  }
+}
+
+// ── Footer ──────────────────────────────────────────────────────────────
+.nav-footer {
+  border-top: 1px solid darken($bar, 6%);
+  min-height: 86px;
+  font-size: 0.95rem;
+
+  a { color: $ink; }
+}
+
+// ── Responsive: stack on small screens ──────────────────────────────────
+@media (max-width: 991.98px) {
+  #quarto-content.page-layout-custom {
+    display: block;
+    padding: 0 1.25rem 0;
+  }
+
+  .site-banner {
+    margin: 0 -1.25rem;
+    img { height: 190px; }
+  }
+
+  .profile-card {
+    margin-top: -60px;
+    max-width: 200px;
+  }
+
+  #title-block-header {
+    margin-top: 2rem;
+    .title { font-size: 2.1rem; }
+  }
+}

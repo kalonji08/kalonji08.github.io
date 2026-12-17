@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages
 
 on:
+  # Every branch is built, so a change is verified before it goes anywhere.
+  # Only main is published: see the `if` on the deploy job below.
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,8 +12,9 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  # Deploys queue behind each other; branch builds cancel their own older runs.
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
@@ -21,27 +23,47 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
         with:
-          node-version: 22
-          cache: npm
+          version: "1.9.37"
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      - name: Set up Python
+        # _scripts/postprocess.py runs as Quarto's post-render step. It uses
+        # only the standard library, but pin the version so the build does not
+        # depend on whatever the runner image happens to ship.
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Render site
+        run: quarto render
 
-      - name: Build
-        run: npm run build
+      - name: Check the build looks right
+        # Cheap insurance: a render can "succeed" while producing nothing
+        # useful. Fail loudly here rather than publish an empty site.
+        run: |
+          set -euo pipefail
+          test -s _site/index.html          || { echo "::error::_site/index.html missing or empty"; exit 1; }
+          test -s _site/publications.html   || { echo "::error::publications.html missing"; exit 1; }
+          test -s _site/blog.html           || { echo "::error::blog.html missing"; exit 1; }
+          test -s _site/CNAME               || { echo "::error::CNAME missing, custom domain would break"; exit 1; }
+          grep -q "kalonjilabs.com" _site/CNAME || { echo "::error::CNAME has the wrong domain"; exit 1; }
+          test -s _site/sitemap.xml         || { echo "::error::sitemap.xml missing"; exit 1; }
+          posts=$(find _site/posts -name index.html | wc -l)
+          echo "built $posts blog posts"
+          [ "$posts" -ge 1 ] || { echo "::error::no blog posts were built"; exit 1; }
+          echo "Build looks good."
 
       - name: Upload artifact
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: _site
 
   deploy:
+    # Only main publishes. Every other branch stops after `build`.
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

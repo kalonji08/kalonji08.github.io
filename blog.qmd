@@ -1,0 +1,14 @@
+---
+title: "Blog"
+description: "Notes on bioinformatics tooling, reproducible workflows, and academic life."
+listing:
+  contents: posts
+  type: default
+  sort: "date desc"
+  categories: true
+  sort-ui: false
+  filter-ui: false
+  fields: [date, title, description, categories]
+  feed: true
+page-layout: custom
+---

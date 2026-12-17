@@ -1,0 +1,19 @@
+---
+title: "Publications"
+description: "Peer-reviewed articles, data descriptors, and theses."
+listing:
+  id: publications
+  contents: publications.yml
+  template: _templates/publication.ejs
+  sort: "year desc"
+  sort-ui: false
+  filter-ui: false
+---
+
+Listed newest first, with a link to each paper where one is available. A current
+list is also on my
+[Google Scholar profile](https://scholar.google.com/citations?user=k-ixGf4AAAAJ&hl=en)
+and [ORCID record](https://orcid.org/0000-0002-0518-1643).
+
+::: {#publications}
+:::

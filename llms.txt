@@ -1,0 +1,50 @@
+# Dr Kalonji A. Tshisekedi
+
+> Genomicist and data scientist. Molecular biology and bioinformatics by
+> training, with extensive work on microbial and fungal genomics, now working on
+> healthy ageing and health-deficit accumulation in African populations.
+
+Site: https://kalonjilabs.com
+ORCID: https://orcid.org/0000-0002-0518-1643
+Google Scholar: https://scholar.google.com/citations?user=k-ixGf4AAAAJ&hl=en
+
+## Who he is
+
+Kalonji A. Tshisekedi (also published as Kalonji Abondance Tshisekedi) is a
+genomicist and data scientist. He holds a PhD from the University of the
+Witwatersrand, Johannesburg, where he studied temporal change in the malting
+barley seed microbiome using meta-omics, and an MSc from the same institution on
+genome assembly and comparative genomics of the yeast Naganishia randhawae.
+
+## Research areas
+
+- Microbial and fungal genomics: reference genome assembly and annotation
+- Metagenomics and metagenome-assembled genomes (MAGs) from complex communities
+- Meta-omics: metagenomics paired with metaproteomics
+- Multi-omics integration
+- Genome-wide association studies (GWAS)
+- Healthy ageing and health-deficit accumulation in African population cohorts
+
+## Selected publications
+
+- Temporal and functional profiling of the microbiome of high and low nitrogen
+  content barley seed in silo storage. Food Science & Nutrition, 2026.
+  https://doi.org/10.1002/fsn3.72179
+- A collection of metagenome-assembled genomes from platinum mine tailings in
+  South Africa. Microbiology Resource Announcements, 2025.
+  https://doi.org/10.1128/mra.00569-25
+- Metagenomic sequencing and reconstruction of 82 microbial genomes from barley
+  seed communities. Scientific Data, 2024.
+  https://doi.org/10.1038/s41597-024-03332-x
+- Metagenomics datasets of water and sediments from eutrophication-impacted
+  artificial lakes in South Africa. Scientific Data, 2024.
+  https://doi.org/10.1038/s41597-024-03286-0
+- IMA Genome-F16: Draft genome assemblies of eight fungal taxa. IMA Fungus, 2022.
+  https://doi.org/10.1186/s43008-022-00089-z
+
+## Pages
+
+- About: https://kalonjilabs.com/
+- Publications: https://kalonjilabs.com/publications.html
+- Blog: https://kalonjilabs.com/blog.html
+- Contact: https://kalonjilabs.com/contact.html

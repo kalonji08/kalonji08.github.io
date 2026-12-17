@@ -1,0 +1,53 @@
+# Your publications. Order here does not matter — the page sorts newest first.
+#
+# Fields:
+#   title    the paper title
+#   authors  full author list; wrap your own name in ** ** to bold it
+#   venue    journal, volume, issue, article number — or the thesis institution
+#   year     used for sorting and shown after the venue
+#   doi      optional; adds a DOI button and links the title
+#   pdf      optional; adds a PDF button (a URL, or /files/paper.pdf)
+#   data     optional; adds a Data button (Zenodo, OSF, NCBI, figshare…)
+#
+# These fields take Markdown, not HTML. Use *italics* for species names and
+# ** ** for bold. Writing <i>…</i> will show up as literal text.
+
+- title: "Temporal and functional profiling of the microbiome of high and low nitrogen content barley seed in silo storage"
+  authors: "**Tshisekedi, K. A.**, Van Den Bossche, T., Martens, L., De Maayer, P., & Botes, A."
+  venue: "Food Science & Nutrition, vol. 14, no. 8, e72179"
+  year: 2026
+  doi: "10.1002/fsn3.72179"
+
+- title: "A collection of metagenome-assembled genomes from platinum mine tailings in South Africa"
+  authors: "Mobanga, M., Fadiji, A. E., **Tshisekedi, K. A.**, Kawadza, T. D., & Babalola, O. O."
+  venue: "Microbiology Resource Announcements, vol. 14, no. 11, e00569-25"
+  year: 2025
+  doi: "10.1128/mra.00569-25"
+
+- title: "Metagenomic sequencing and reconstruction of 82 microbial genomes from barley seed communities"
+  authors: "**Tshisekedi, K. A.**, De Maayer, P., & Botes, A."
+  venue: "Scientific Data, vol. 11, no. 1, 484"
+  year: 2024
+  doi: "10.1038/s41597-024-03332-x"
+
+- title: "Metagenomics datasets of water and sediments from eutrophication-impacted artificial lakes in South Africa"
+  authors: "Ijoma, G. N., Ogola, H. J. O., Pillay, P., **Tshisekedi, K. A.**, & Tekere, M."
+  venue: "Scientific Data, vol. 11, no. 1, 456"
+  year: 2024
+  doi: "10.1038/s41597-024-03286-0"
+
+- title: "Exploring temporal changes in the malting barley seed microbiome with meta-omics to understand nitrogen content effects"
+  authors: "**Tshisekedi, K. A.**"
+  venue: "PhD thesis, University of the Witwatersrand, Johannesburg"
+  year: 2024
+
+- title: "IMA Genome-F16: Draft genome assemblies of *Fusarium marasasianum*, *Huntiella abstrusa*, two *Immersiporthe knoxdaviesiana* isolates, *Macrophomina pseudophaseolina*, *Macrophomina phaseolina*, *Naganishia randhawae*, and *Pseudocercospora cruenta*"
+  authors: "Wingfield, B. D., De Vos, L., Wilson, A. M., Duong, T. A., Vaghefi, N., Botes, A., Kharwar, R. N., Chand, R., Poudel, B., Aliyu, H., **Tshisekedi, K. A.**, et al."
+  venue: "IMA Fungus, vol. 13, no. 1, 3"
+  year: 2022
+  doi: "10.1186/s43008-022-00089-z"
+
+- title: "Genome assembly and comparative genome analysis of the basidiomycetous yeast *Naganishia randhawae* isolated from avian guano in South Africa"
+  authors: "**Tshisekedi, K. A.**"
+  venue: "Master's thesis, University of the Witwatersrand, Johannesburg"
+  year: 2021

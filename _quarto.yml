@@ -1,0 +1,70 @@
+project:
+  type: website
+  output-dir: _site
+  # Only these files become pages. Markdown docs like README.md and
+  # DOCUMENTATION.md are left alone.
+  render:
+    - index.qmd
+    - publications.qmd
+    - blog.qmd
+    - contact.qmd
+    - "posts/*/index.qmd"
+    # Hidden for now. Uncomment a line to publish that page again, and add a
+    # matching entry to the navbar below. See DOCUMENTATION.md section 5.
+    # - research.qmd
+    # - cv.qmd
+  post-render:
+    - python3 _scripts/postprocess.py
+
+  resources:
+    - CNAME
+    - robots.txt
+    - llms.txt
+    # Copied wholesale: Quarto only discovers files it sees referenced in
+    # Markdown, so it misses the .webp in <source srcset> and the italic font
+    # that is only named inside a CSS @font-face rule.
+    - images/
+    - fonts/
+    # - cv.pdf   # uncomment when you add a CV and unhide cv.qmd
+
+website:
+  title: "Dr. Kalonji A. Tshisekedi"
+  site-url: "https://kalonjilabs.com"
+  description: "Genomicist and data scientist working across genomics, health, and data."
+  favicon: images/favicon.svg
+  image: images/profile.jpg
+  open-graph: true
+  twitter-card: true
+  search: false
+  navbar:
+    title: "Dr. Kalonji A. Tshisekedi"
+    pinned: true
+    right:
+      - text: "Home"
+        href: index.qmd
+      - text: "Publications"
+        href: publications.qmd
+      - text: "Blog"
+        href: blog.qmd
+      - text: "Contact"
+        href: contact.qmd
+  page-footer:
+    center: |
+      &copy; 2026 Kalonji A. Tshisekedi
+
+format:
+  html:
+    theme:
+      - cosmo
+      - custom.scss
+    toc: false
+    wrap: none
+    canonical-url: true
+    citations-hover: false
+    footnotes-hover: false
+    code-tools: false
+    link-external-newwindow: true
+    page-layout: custom
+    anchor-sections: false
+    include-in-header: _includes/head.html
+    include-before-body: _includes/banner.html

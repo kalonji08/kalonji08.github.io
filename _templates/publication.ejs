@@ -1,0 +1,59 @@
+<div class="pub-list">
+<% for (const item of items) { %>
+<div class="pub">
+<p class="pub-title"><% if (item.doi) { %><a href="https://doi.org/<%= item.doi %>" target="_blank" rel="noopener"><%= item.title %></a><% } else { %><%= item.title %><% } %></p>
+<p class="pub-authors"><%= item.authors %></p>
+<p class="pub-venue"><%= item.venue %><% if (item.year) { %>, <%= item.year %><% } %></p>
+<% if (item.doi || item.pdf || item.data) { %><div class="pub-links"><% if (item.doi) { %><a class="pub-btn" href="https://doi.org/<%= item.doi %>" target="_blank" rel="noopener">DOI</a><% } %><% if (item.pdf) { %><a class="pub-btn" href="<%= item.pdf %>" target="_blank" rel="noopener">PDF</a><% } %><% if (item.data) { %><a class="pub-btn" href="<%= item.data %>" target="_blank" rel="noopener">Data</a><% } %></div><% } %>
+</div>
+<% } %>
+</div>
+<%
+// Describe the same list again as schema.org data, so search engines and AI
+// assistants can read the publication record. Built from the same YAML, so it
+// cannot drift out of step with what is shown above.
+const strip = (s) => String(s == null ? "" : s)
+  .replace(/<[^>]+>/g, "").replace(/[*_]{1,2}/g, "")
+  .replace(/&amp;/g, "&").trim();
+
+// Authors are written "Surname, I. N., Surname, I. N." so every author is two
+// comma-separated tokens. Split, drop "et al." and stray "&", then re-pair.
+function parseAuthors(raw) {
+  const tokens = strip(raw).split(",")
+    .map(t => t.replace(/^\s*&\s*/, "").trim())
+    .filter(t => t && !/^et al\.?$/i.test(t));
+  const out = [];
+  for (let i = 0; i + 1 < tokens.length; i += 2) {
+    out.push({ "@type": "Person",
+               name: tokens[i + 1] + " " + tokens[i],
+               familyName: tokens[i], givenName: tokens[i + 1] });
+  }
+  return out;
+}
+
+const works = items.map((item, i) => {
+  const venue = strip(item.venue);
+  const thesis = /^(PhD|Master)/i.test(venue);
+  const work = {
+    "@type": thesis ? "Thesis" : "ScholarlyArticle",
+    name: strip(item.title),
+    author: parseAuthors(item.authors),
+    datePublished: String(item.year || ""),
+    inLanguage: "en"
+  };
+  if (thesis) {
+    work.inSupportOf = /^PhD/i.test(venue) ? "PhD" : "Master's";
+    const school = venue.replace(/^[^,]+,\s*/, "");
+    if (school) work.sourceOrganization = { "@type": "CollegeOrUniversity", name: school };
+  } else {
+    const journal = venue.split(/,\s*vol\./i)[0].trim();
+    if (journal) work.isPartOf = { "@type": "Periodical", name: journal };
+  }
+  if (item.doi) {
+    work.sameAs = "https://doi.org/" + item.doi;
+    work.identifier = { "@type": "PropertyValue", propertyID: "DOI", value: item.doi };
+  }
+  return { "@type": "ListItem", position: i + 1, item: work };
+});
+%>
+<script type="application/ld+json"><%= JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Publications of Kalonji A. Tshisekedi","itemListOrder":"https://schema.org/ItemListOrderDescending","numberOfItems":works.length,"itemListElement":works}) %></script>

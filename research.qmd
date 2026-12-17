@@ -1,0 +1,56 @@
+---
+title: "Research"
+description: "Understanding human genetic diversity to make precision medicine genuinely precise for everyone."
+---
+
+My research projects are listed below. Each one connects population-scale genomic data to a
+concrete question about human health, and each is built on pipelines designed to be reproducible
+by someone other than me.
+
+::: {.project}
+![](/images/1733819122585.jpg){.project-thumb}
+
+::: {.project-body}
+### [Population genomics and African genetic diversity](research.qmd)
+
+African populations harbour more genetic diversity than the rest of the world combined, yet remain
+vastly underrepresented in global genomic studies. This work characterises genetic variation in
+understudied African communities and develops computational frameworks for population-scale
+sequencing data.
+:::
+:::
+
+::: {.project}
+![](/images/1736819231826.jpg){.project-thumb}
+
+::: {.project-body}
+### [Multi-omics integration](research.qmd)
+
+A genome sequence tells you what is possible; understanding what is actually happening requires
+several layers at once. This project integrates genomics, proteomics, and metagenomics to build
+richer biological models, from microbial communities to human disease.
+:::
+:::
+
+::: {.project}
+![](/images/blogs/BeyondCAP.png){.project-thumb}
+
+::: {.project-body}
+### [Pharmacogenomics and drug response](research.qmd)
+
+Genetic variants shape how individuals metabolise and respond to medicines. This line of work
+connects variants found in underrepresented populations to drug response, so that prescribing
+guidance reflects more than one ancestral background.
+:::
+:::
+
+::: {.project}
+![](/images/blogs/Resistance.png){.project-thumb}
+
+::: {.project-body}
+### [Reproducible bioinformatics pipelines](research.qmd)
+
+Analyses that cannot be rerun are not results. This project builds and documents assembly,
+variant calling, and annotation workflows that others can execute end to end on their own data.
+:::
+:::

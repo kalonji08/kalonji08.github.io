@@ -1,25 +1,16 @@
-# Bundler cache
-.bundle
-vendor
-Gemfile.lock
+# Quarto build output
+/_site/
+/.quarto/
+*_files/
 
-# Jekyll cache
-.jekyll-cache
-_site
+# macOS
+.DS_Store
 
-# RubyGems
-*.gem
+# Editors
+.vscode/
+.idea/
 
-# NPM dependencies
-node_modules
-package-lock.json
+# Design reference screenshots (local only)
+/New_design/
 
-# IDE configurations
-.idea
-
-# Misc
-assets/js/dist
-
-
-#claude
-.claude/
+**/*.quarto_ipynb
