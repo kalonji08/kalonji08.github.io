@@ -3,15 +3,15 @@ title: "About me"
 description: "Molecular biologist and bioinformatician working on microbial and fungal genomics, and on healthy ageing in African populations."
 ---
 
-My training is in **molecular biology and bioinformatics**. I have done extensive work on
-**microbial and fungal genomics**: assembling and annotating reference genomes, reconstructing
+My training is in molecular biology and bioinformatics. I have done extensive work on
+microbial and fungal genomics: assembling and annotating reference genomes, reconstructing
 metagenome-assembled genomes from complex communities, and pairing metagenomics with
 metaproteomics to follow how those communities change over time and what they are doing.
 
-My current interest is **human population health in Africa**. I work on healthy ageing and on
+My current interest is human population health in Africa. I work on healthy ageing and on
 how health deficits accumulate across the life course, using longitudinal data from African
-cohorts, and bringing together **multi-omics integration** and **genome-wide association
-studies**.
+cohorts, and bringing together multi-omics integration and genome-wide association
+studies.
 
 A full list of my work is on the [publications](publications.qmd) page, and I write about
 tooling, bioinformatics, and academic life on the [blog](blog.qmd). For enquiries or potential

@@ -194,8 +194,8 @@ body {
   }
 
   .description {
-    font-size: 1.16rem;
-    line-height: 1.42;
+    font-size: 1rem;          // same as body text
+    line-height: $line-height-base;
     color: $ink;
     margin-bottom: 0;
   }
