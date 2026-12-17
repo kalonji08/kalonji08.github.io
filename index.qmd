@@ -1,0 +1,32 @@
+---
+title: "About me"
+description: "Genomicist and data scientist decoding genomes to make precision medicine work for everyone."
+---
+
+I am a **genomicist and data scientist** with a PhD in Molecular Biology. My work sits at the
+intersection of **population genomics, multi-omics integration, and health data science**, and it
+is driven by a single conviction: the benefits of genomic medicine should not depend on where
+your ancestors came from.
+
+African populations carry more genetic diversity than the rest of the world combined, yet they
+remain among the least represented in the datasets that drive drug development, diagnostics, and
+treatment decisions. That imbalance is not a technical curiosity. It determines whose disease
+risk we can predict and whose we cannot.
+
+My research builds **computational frameworks that turn population-scale genetic data into usable
+biological insight**: variant calling and annotation pipelines for whole-genome and whole-exome
+data, population structure analysis, and pharmacogenomics work connecting variants to drug
+response. Alongside this, I integrate genomics, proteomics, and metagenomics to build models that
+capture more than any single layer can on its own.
+
+Further detail on the questions I investigate and the methods I use can be found in the
+[publications](publications.qmd) and [research](research.qmd) sections. I also write about
+tooling, bioinformatics, and academic life on the [blog](blog.qmd). For enquiries or potential
+collaborations, feel free to [send me a note](contact.qmd).
+
+::: {.highlight-box}
+<i class="fas fa-dna"></i>
+
+Currently working on longitudinal frailty and multi-omics analyses in large African cohorts,
+with a focus on making the underlying methods reproducible and openly documented.
+:::

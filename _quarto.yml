@@ -1,0 +1,50 @@
+project:
+  type: website
+  output-dir: _site
+  # Only these files become pages. Markdown docs like README.md and
+  # DOCUMENTATION.md are left alone.
+  render:
+    - "*.qmd"
+    - "posts/*/index.qmd"
+  resources:
+    - CNAME
+    - cv.pdf
+
+website:
+  title: "Dr. Kalonji A. Tshisekedi"
+  site-url: "https://kalonjilabs.com"
+  description: "Genomicist and data scientist working on population genomics, multi-omics integration, and health equity."
+  favicon: images/favicon.svg
+  open-graph: true
+  twitter-card: true
+  search: false
+  navbar:
+    title: "Dr. Kalonji A. Tshisekedi"
+    pinned: true
+    right:
+      - text: "Home"
+        href: index.qmd
+      - text: "Publications"
+        href: publications.qmd
+      - text: "Research"
+        href: research.qmd
+      - text: "Blog"
+        href: blog.qmd
+      - text: "CV"
+        href: cv.qmd
+      - text: "Contact"
+        href: contact.qmd
+  page-footer:
+    center: |
+      &copy; 2026 Kalonji A. Tshisekedi
+
+format:
+  html:
+    theme:
+      - cosmo
+      - custom.scss
+    toc: false
+    page-layout: custom
+    anchor-sections: false
+    include-in-header: _includes/head.html
+    include-before-body: _includes/banner.html

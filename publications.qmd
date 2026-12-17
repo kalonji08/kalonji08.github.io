@@ -1,0 +1,16 @@
+---
+title: "Publications"
+description: "Peer-reviewed articles, preprints, and conference contributions."
+bibliography: references.bib
+nocite: |
+  @*
+csl: https://www.zotero.org/styles/apa
+---
+
+A complete and current list is also available on my
+[Google Scholar profile](https://scholar.google.com/) and [ORCID record](https://orcid.org/).
+
+## Peer-reviewed articles
+
+::: {#refs}
+:::
