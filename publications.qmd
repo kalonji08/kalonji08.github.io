@@ -1,16 +1,15 @@
 ---
 title: "Publications"
-description: "Peer-reviewed articles, preprints, and conference contributions."
+description: "Peer-reviewed articles, data descriptors, and theses."
 bibliography: references.bib
 nocite: |
   @*
-csl: https://www.zotero.org/styles/apa
+csl: apa.csl
 ---
 
-A complete and current list is also available on my
-[Google Scholar profile](https://scholar.google.com/) and [ORCID record](https://orcid.org/).
-
-## Peer-reviewed articles
+Listed newest first. A complete and current list is also available on my
+[Google Scholar profile](https://scholar.google.com/citations?user=k-ixGf4AAAAJ&hl=en)
+and [ORCID record](https://orcid.org/0000-0002-0518-1643).
 
 ::: {#refs}
 :::

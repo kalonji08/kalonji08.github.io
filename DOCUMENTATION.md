@@ -28,26 +28,28 @@ If that fails, install it from <https://quarto.org/docs/get-started/> or with
 ## 2. Project layout
 
 ```
-_quarto.yml              Site config: title, navbar, footer, theme
+_quarto.yml              Site config: which pages publish, navbar, footer
 custom.scss              All styling (colours, fonts, layout)
 _includes/
   head.html              Fonts and icon libraries
   banner.html            Banner image + the profile card shown on every page
 
-index.qmd                Home / About me
-publications.qmd         Publications, generated from references.bib
-research.qmd             Research projects
-blog.qmd                 Blog index (builds itself from posts/)
-cv.qmd                   Embedded CV PDF
-contact.qmd              Contact form
+index.qmd                Home / About me          [live]
+publications.qmd         Generated from references.bib   [live]
+blog.qmd                 Blog index, builds itself from posts/   [live]
+contact.qmd              Contact form             [live]
+research.qmd             Research projects        [HIDDEN]
+cv.qmd                   Embedded CV PDF          [HIDDEN]
 
 references.bib           Your publications in BibTeX format
+apa.csl                  Citation style for the publications list
 posts/<slug>/index.qmd   One folder per blog post
 images/                  Banner, profile photo, post images
-cv.pdf                   Your CV (you need to add this)
 
 _site/                   Generated output — never edit, never commit
 ```
+
+`research.qmd` and `cv.qmd` exist but are not published. See section 5.
 
 ---
 
@@ -74,6 +76,14 @@ and should never be edited or committed by hand.
 ---
 
 ## 4. Writing a blog post
+
+The blog already holds 19 posts, migrated from the previous site. They live in
+`posts/`, one folder each. Open any of them to see a working example before you
+write your own.
+
+The blog index builds itself. You never edit `blog.qmd` to add, reorder, or
+remove a post — it reads the `posts/` folder every time the site is rendered and
+sorts by date, newest first.
 
 **Step 1.** Create a folder for the post. Use a short, lowercase, hyphenated name
 — this becomes the URL.
@@ -150,7 +160,16 @@ summary(cars)
 
 ---
 
-## 5. Adding a new page
+## 5. Adding, hiding, and removing pages
+
+Two places control a page. Both live in `_quarto.yml`:
+
+- **`project: render:`** decides whether the page is built and published at all.
+- **`website: navbar:`** decides whether a link to it appears in the menu.
+
+A page needs to be in *both* lists to be visible and reachable.
+
+### Adding a page
 
 **Step 1.** Create the file, for example `teaching.qmd`:
 
@@ -163,7 +182,16 @@ description: "Courses and supervision."
 Your content here.
 ```
 
-**Step 2.** Add it to the navbar in `_quarto.yml`:
+**Step 2.** Add it to the render list in `_quarto.yml` so it gets built:
+
+```yaml
+project:
+  render:
+    - index.qmd
+    - teaching.qmd      # <- add this
+```
+
+**Step 3.** Add it to the navbar so people can find it:
 
 ```yaml
   navbar:
@@ -172,7 +200,35 @@ Your content here.
         href: teaching.qmd
 ```
 
-Order in that list is the order in the navbar.
+Order in the navbar list is the order on screen. Run `quarto preview` to check.
+
+### Hiding a page without deleting it
+
+This is how `research.qmd` and `cv.qmd` are currently set up. The files are kept,
+but nothing is built and no link is shown.
+
+**Step 1.** Comment the file out of the render list:
+
+```yaml
+project:
+  render:
+    - index.qmd
+    # - research.qmd
+    # - cv.qmd
+```
+
+**Step 2.** Remove or comment out its navbar entry.
+
+**Step 3.** Check nothing still links to it. A link to a page that is no longer
+built produces a warning when rendering: `Unable to resolve link target`.
+
+To bring a hidden page back, uncomment both lines. Nothing else is needed — the
+content has been sitting there untouched the whole time.
+
+### Deleting a page for good
+
+Delete the `.qmd` file, then remove its entries from the render list and the
+navbar. Remember to check for links to it from other pages.
 
 ---
 
@@ -196,15 +252,55 @@ Scholar, Zotero, or your reference manager and paste the entries in:
 Everything in the file is listed automatically — you do not edit
 `publications.qmd`. Remove the placeholder entry once you add real ones.
 
-To change the citation style, edit the `csl:` line in `publications.qmd`. Styles
-are listed at <https://www.zotero.org/styles>.
+Entries are listed **newest first**.
+
+### Capitalisation (important)
+
+APA style sentence-cases titles, which lowercases proper nouns. `South Africa`
+would come out as `south africa`. Wrap anything that must keep its capitals in
+braces:
+
+```bibtex
+title={... platinum mine tailings in {South Africa}}
+```
+
+For species names, wrap them so they keep the capital *and* come out italic:
+
+```bibtex
+title={... assemblies of {\emph{Fusarium marasasianum}}, ...}
+```
+
+### Changing the citation style
+
+The style lives in `apa.csl` in the project root. It is a local copy, deliberately
+— referencing a style over the internet would make every build depend on that
+server being up, including builds in GitHub Actions.
+
+To use a different style, download one from <https://www.zotero.org/styles>, save
+it in the project root, and point the `csl:` line in `publications.qmd` at it.
+
+The local copy has two edits from stock APA: the bibliography sorts newest first
+rather than alphabetically, and line spacing is single rather than double.
 
 ---
 
 ## 7. Adding your CV
 
-Drop a file named `cv.pdf` in the project root. The CV page embeds it and offers
-Open-in-new-tab and Download buttons. Replacing the file updates the page.
+The CV page is built but **currently hidden**, because there is no CV file yet.
+To turn it on:
+
+1. Drop a file named `cv.pdf` in the project root.
+2. In `_quarto.yml`, uncomment `- cv.qmd` in the render list and `- cv.pdf` in
+   the resources list.
+3. Add the navbar entry back:
+
+```yaml
+      - text: "CV"
+        href: cv.qmd
+```
+
+The page embeds the PDF and offers Open-in-new-tab and Download buttons.
+Replacing `cv.pdf` later updates the page with no other changes.
 
 ---
 

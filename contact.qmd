@@ -4,7 +4,7 @@ description: "I am happy to hear from you, whether it is about research, potenti
 ---
 
 Use the form below and I will get back to you as soon as I can. You can also reach me directly at
-[hello@kalonjilabs.com](mailto:hello@kalonjilabs.com).
+[kalonji.tshisekedi@wits.ac.za](mailto:kalonji.tshisekedi@wits.ac.za).
 
 ::: {.contact-form}
 <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
