@@ -467,57 +467,29 @@ body {
   }
 }
 
-// Skills and tools block on the About page. The tags deliberately reuse the
-// look of the .pub-btn buttons on the publications page, so the two pages read
-// as one design. No percentages or bars: a self-rated "Python 85%" means
-// nothing to a reader and nothing to a search engine.
-.skills {
-  margin: 1.6rem 0 1.9rem;
+// Skills in the profile card. Plain text rather than tags: the column is only
+// 216px wide, and chips there would compete with the links list directly
+// above. Typography matches .profile-role so the card still reads as one unit.
+.profile-skills {
+  margin-top: 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid $rule;
 
-  // Two columns: a fixed label gutter, then the tags. Flex rather than an
-  // inline-block label, so a row that wraps stays aligned with the tags above
-  // it instead of running back under the label.
-  p {
-    display: flex;
-    align-items: flex-start;
-    margin: 0 0 0.55rem;
-  }
-
-  .skill-set {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .skills-label {
-    flex: 0 0 5.4rem;
-    padding-top: 0.42rem;   // optically aligns the label with the tag text
-    font-size: 0.78rem;
+  .ps-label {
+    margin: 0 0 0.12rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba($ink, 0.55);
+    color: rgba($ink, 0.5);
   }
 
-  .skill {
-    display: inline-block;
-    margin: 0 0.3rem 0.34rem 0;
-    padding: 0.2rem 0.62rem;
-    border: 1px solid #cfcfcf;
-    border-radius: 3px;
-    background: $paper;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-    font-size: 0.84rem;
-    color: $ink;
-    white-space: nowrap;
+  .ps-items {
+    margin: 0 0 0.7rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: rgba($ink, 0.78);
   }
-}
 
-@media (max-width: 991.98px) {
-  // Stack the label above its tags on narrow screens.
-  .skills p { display: block; }
-  .skills .skills-label {
-    display: block;
-    padding-top: 0;
-    margin-bottom: 0.35rem;
-  }
+  .ps-items:last-child { margin-bottom: 0; }
 }

@@ -23,14 +23,6 @@ certified as a Solutions Architect.
 I have lectured and developed course material at private and public higher education
 institutions, and supervised postgraduate students.
 
-::: {.skills}
-[Languages]{.skills-label}[[Python]{.skill} [R]{.skill} [SQL]{.skill} [Bash]{.skill}]{.skill-set}
-
-[Cloud]{.skills-label}[[AWS]{.skill} [Solutions Architect]{.skill} [Cloud Practitioner]{.skill}]{.skill-set}
-
-[Methods]{.skills-label}[[Machine learning]{.skill} [Metagenomics]{.skill} [Microbial and fungal omics]{.skill} [Multi-omics integration]{.skill} [GWAS]{.skill}]{.skill-set}
-:::
-
 A full list of my work is on the [publications](publications.qmd) page, and I write about
 tooling, bioinformatics, and academic life on the [blog](blog.qmd). For enquiries or potential
 collaborations, feel free to [send me a note](contact.qmd).
