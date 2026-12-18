@@ -1,17 +1,35 @@
 ---
 title: "About me"
-description: "Molecular biologist and bioinformatician working on microbial and fungal genomics, and on healthy ageing in African populations."
+description: "Postdoctoral researcher at the University of the Witwatersrand. Genomics, bioinformatics and data science, applied to frailty and healthy ageing in African populations."
 ---
 
-My training is in molecular biology and bioinformatics. I have done extensive work on
-microbial and fungal genomics: assembling and annotating reference genomes, reconstructing
-metagenome-assembled genomes from complex communities, and pairing metagenomics with
-metaproteomics to follow how those communities change over time and what they are doing.
+I am a postdoctoral researcher at the University of the Witwatersrand, trained in molecular
+biology, bioinformatics and data science. My earlier work was on microbial and fungal
+genomics: assembling and annotating reference genomes, reconstructing metagenome-assembled
+genomes from complex communities, and pairing metagenomics with metaproteomics to follow how
+those communities change over time and what they are doing.
 
-My current interest is human population health in Africa. I work on healthy ageing and on
-how health deficits accumulate across the life course, using longitudinal data from African
-cohorts, and bringing together multi-omics integration and genome-wide association
+My current interest is human population health in Africa. I work on frailty and healthy
+ageing, and on deficit accumulation across the life course, using longitudinal data from
+African cohorts, and bringing together multi-omics integration and genome-wide association
 studies.
+
+Outside genomics I have spent several years turning large, messy datasets into something a
+decision can rest on, on projects in finance, healthcare and transport. The shape of the work
+is the same each time: reproducible pipelines, machine learning models that cope with missing
+data, and infrastructure that can carry the volume. I run most of it on AWS, where I am
+certified as a Solutions Architect.
+
+I have lectured and developed course material at private and public higher education
+institutions, and supervised postgraduate students.
+
+::: {.skills}
+[Languages]{.skills-label}[[Python]{.skill} [R]{.skill} [SQL]{.skill} [Bash]{.skill}]{.skill-set}
+
+[Cloud]{.skills-label}[[AWS]{.skill} [Solutions Architect]{.skill} [Cloud Practitioner]{.skill}]{.skill-set}
+
+[Methods]{.skills-label}[[Machine learning]{.skill} [Metagenomics]{.skill} [Microbial and fungal omics]{.skill} [Multi-omics integration]{.skill} [GWAS]{.skill}]{.skill-set}
+:::
 
 A full list of my work is on the [publications](publications.qmd) page, and I write about
 tooling, bioinformatics, and academic life on the [blog](blog.qmd). For enquiries or potential

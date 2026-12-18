@@ -1,8 +1,9 @@
 # Dr Kalonji A. Tshisekedi
 
-> Genomicist and data scientist. Molecular biology and bioinformatics by
-> training, with extensive work on microbial and fungal genomics, now working on
-> healthy ageing and health-deficit accumulation in African populations.
+> Postdoctoral researcher at the University of the Witwatersrand. Trained in
+> molecular biology, bioinformatics and data science, with extensive work on
+> microbial and fungal genomics, now working on frailty, healthy ageing and
+> deficit accumulation in African populations.
 
 Site: https://kalonjilabs.com
 ORCID: https://orcid.org/0000-0002-0518-1643
@@ -11,10 +12,28 @@ Google Scholar: https://scholar.google.com/citations?user=k-ixGf4AAAAJ&hl=en
 ## Who he is
 
 Kalonji A. Tshisekedi (also published as Kalonji Abondance Tshisekedi) is a
-genomicist and data scientist. He holds a PhD from the University of the
+postdoctoral researcher at the University of the Witwatersrand, Johannesburg,
+working in genomics, bioinformatics and data science. He holds a PhD from the University of the
 Witwatersrand, Johannesburg, where he studied temporal change in the malting
 barley seed microbiome using meta-omics, and an MSc from the same institution on
 genome assembly and comparative genomics of the yeast Naganishia randhawae.
+
+## Experience and skills
+
+Data science: several years turning large, complex datasets into usable insight
+on projects across finance, healthcare and transport. Reproducible pipelines,
+machine learning models, and cloud infrastructure for data at scale.
+
+Teaching: has lectured and developed course material at private and public
+higher education institutions, and supervised postgraduate students.
+
+Languages and tools: Python, R, SQL, Bash.
+
+Cloud: Amazon Web Services. AWS Certified Solutions Architect - Associate, and
+AWS Certified Cloud Practitioner.
+
+Methods: machine learning, metagenomics, microbial and fungal omics, multi-omics
+integration, genome-wide association studies.
 
 ## Research areas
 
